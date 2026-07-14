@@ -1,0 +1,70 @@
+# =========================================================
+# Gastro & Procto - Dr. Wladimir Burlamaqui
+# .htaccess - regras de SEO técnico e performance
+# =========================================================
+
+# ---------------------------------------------------------
+# 1) + 2) Forçar HTTPS e padronizar para não-www (redirect único)
+# ---------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://gastroeprocto.com.br/$1 [L,R=301]
+</IfModule>
+
+# ---------------------------------------------------------
+# 3) Página 404 personalizada (one page: sempre volta pra home)
+# ---------------------------------------------------------
+ErrorDocument 404 /index.html
+
+# ---------------------------------------------------------
+# 4) Compressão gzip/deflate
+# ---------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# ---------------------------------------------------------
+# 5) Cache de navegador (cache-busting)
+# ---------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Imagens e mídias: 1 mês
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+
+  # CSS e JS: 1 semana
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+
+  # HTML: nunca (sempre revalidar)
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Imagens e mídias: 1 mês
+  <FilesMatch "\.(jpg|jpeg|png|webp|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # CSS e JS: 1 semana
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # HTML: sem cache, nunca
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>
