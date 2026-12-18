@@ -22,8 +22,14 @@
     "phoneDisplay": "(86) 3222-0337",
     "reviewUrl": "https://search.google.com/local/writereview?placeid=ChIJlaCOcGQ3jgcRjilTwZTY9-M",
     "instagrams": [
-      { "handle": "@drwladimirburlamaquigastro", "url": "https://instagram.com/drwladimirburlamaquigastro" },
-      { "handle": "@gastroeprocto", "url": "https://instagram.com/gastroeprocto" }
+      {
+        "handle": "@drwladimirburlamaquigastro",
+        "url": "https://instagram.com/drwladimirburlamaquigastro"
+      },
+      {
+        "handle": "@gastroeprocto",
+        "url": "https://instagram.com/gastroeprocto"
+      }
     ]
   },
   "address": {
@@ -39,19 +45,75 @@
   "schedule": {
     "timezone": "America/Fortaleza",
     "days": [
-      { "day": "mon", "open": true, "from": "07:00", "to": "18:00", "breakOn": true, "breakFrom": "12:00", "breakTo": "14:00" },
-      { "day": "tue", "open": true, "from": "07:00", "to": "18:00", "breakOn": true, "breakFrom": "12:00", "breakTo": "14:00" },
-      { "day": "wed", "open": true, "from": "07:00", "to": "18:00", "breakOn": true, "breakFrom": "12:00", "breakTo": "14:00" },
-      { "day": "thu", "open": true, "from": "07:00", "to": "18:00", "breakOn": true, "breakFrom": "12:00", "breakTo": "14:00" },
-      { "day": "fri", "open": true, "from": "07:00", "to": "18:00", "breakOn": true, "breakFrom": "12:00", "breakTo": "14:00" },
-      { "day": "sat", "open": false, "from": "08:00", "to": "12:00", "breakOn": false, "breakFrom": "10:00", "breakTo": "10:15" },
-      { "day": "sun", "open": false, "from": "08:00", "to": "12:00", "breakOn": false, "breakFrom": "10:00", "breakTo": "10:15" }
+      {
+        "day": "mon",
+        "open": true,
+        "from": "07:00",
+        "to": "18:00",
+        "breakOn": true,
+        "breakFrom": "12:00",
+        "breakTo": "14:00"
+      },
+      {
+        "day": "tue",
+        "open": true,
+        "from": "07:00",
+        "to": "18:00",
+        "breakOn": true,
+        "breakFrom": "12:00",
+        "breakTo": "14:00"
+      },
+      {
+        "day": "wed",
+        "open": true,
+        "from": "07:00",
+        "to": "18:00",
+        "breakOn": true,
+        "breakFrom": "12:00",
+        "breakTo": "14:00"
+      },
+      {
+        "day": "thu",
+        "open": true,
+        "from": "07:00",
+        "to": "18:00",
+        "breakOn": true,
+        "breakFrom": "12:00",
+        "breakTo": "14:00"
+      },
+      {
+        "day": "fri",
+        "open": true,
+        "from": "07:00",
+        "to": "18:00",
+        "breakOn": true,
+        "breakFrom": "12:00",
+        "breakTo": "14:00"
+      },
+      {
+        "day": "sat",
+        "open": false,
+        "from": "08:00",
+        "to": "12:00",
+        "breakOn": false,
+        "breakFrom": "10:00",
+        "breakTo": "10:15"
+      },
+      {
+        "day": "sun",
+        "open": false,
+        "from": "08:00",
+        "to": "12:00",
+        "breakOn": false,
+        "breakFrom": "10:00",
+        "breakTo": "10:15"
+      }
     ],
     "noteLong": "atendimento por ordem de chegada",
     "noteShort": "ordem de chegada"
   },
   "hero": {
-    "badge": "Cirurgia do Aparelho Digestivo",
+    "badge": "Cirurgia do Aparelho Digestivo0",
     "h1": "Gastroenterologista e Endoscopista em Teresina",
     "text": "Diagnóstico e tratamento de doenças do estômago, intestino, cólon e vias digestivas com o Dr. Wladimir Burlamaqui, especialista com 4 títulos reconhecidos pela AMB. Do exame ao pós-operatório, um cuidado contínuo e humanizado, sem trocar de médico no meio do caminho. Atendimento presencial no Centro Sul de Teresina.",
     "ctaPrimary": "Agendar Consulta pelo WhatsApp",
@@ -60,18 +122,40 @@
     "background": "assets/img/hero-bg.png"
   },
   "stats": [
-    { "icon": "shield", "title": "4 títulos de especialista", "text": "Reconhecidos pela AMB em um único profissional" },
-    { "icon": "building", "title": "Centros de referência", "text": "Formação no Hospital Sírio-Libanês e HC-FMUSP" },
-    { "icon": "book", "title": "Atuação acadêmica", "text": "Professor na UESPI e médico nos hospitais HUT e HGV" },
-    { "icon": "chart", "title": "+30 anos de experiência", "text": "Formado em 1994, dedicado ao cuidado do aparelho digestivo" }
+    {
+      "icon": "shield",
+      "title": "4 títulos de especialista",
+      "text": "Reconhecidos pela AMB em um único profissional"
+    },
+    {
+      "icon": "building",
+      "title": "Centros de referência",
+      "text": "Formação no Hospital Sírio-Libanês e HC-FMUSP"
+    },
+    {
+      "icon": "book",
+      "title": "Atuação acadêmica",
+      "text": "Professor na UESPI e médico nos hospitais HUT e HGV"
+    },
+    {
+      "icon": "chart",
+      "title": "+30 anos de experiência",
+      "text": "Formado em 1994, dedicado ao cuidado do aparelho digestivo"
+    }
   ],
   "about": {
     "label": "Gastro & Procto Teresina",
     "title": "Sobre o Dr. Wladimir Burlamaqui — Gastro & Procto Teresina",
     "paragraphs": [
-      { "text": "O Dr. Wladimir Burlamaqui é médico especialista em Gastroenterologia, Cirurgia do Aparelho Digestivo e Endoscopia, com pós-graduação lato sensu em Coloproctologia no Hospital Sírio-Libanês." },
-      { "text": "Sua formação inclui subespecialização em centros de referência nacional, como o Hospital Sírio-Libanês e o HC-FMUSP, o que sustenta a realização de procedimentos de alta complexidade, como a CPRE de vias biliares e pâncreas — ainda pouco disponível em Teresina. Também atua como professor na UESPI, médico concursado no HUT e no HGV, e preceptor de residência médica." },
-      { "text": "Na Gastro & Procto, o paciente encontra um ciclo completo de cuidado: da consulta e do exame diagnóstico até a cirurgia, quando necessária, sempre acompanhado pelo mesmo médico do início ao fim do tratamento." }
+      {
+        "text": "O Dr. Wladimir Burlamaqui é médico especialista em Gastroenterologia, Cirurgia do Aparelho Digestivo e Endoscopia, com pós-graduação lato sensu em Coloproctologia no Hospital Sírio-Libanês."
+      },
+      {
+        "text": "Sua formação inclui subespecialização em centros de referência nacional, como o Hospital Sírio-Libanês e o HC-FMUSP, o que sustenta a realização de procedimentos de alta complexidade, como a CPRE de vias biliares e pâncreas — ainda pouco disponível em Teresina. Também atua como professor na UESPI, médico concursado no HUT e no HGV, e preceptor de residência médica."
+      },
+      {
+        "text": "Na Gastro & Procto, o paciente encontra um ciclo completo de cuidado: da consulta e do exame diagnóstico até a cirurgia, quando necessária, sempre acompanhado pelo mesmo médico do início ao fim do tratamento."
+      }
     ],
     "image": "assets/img/recepcao-clinica-edited2.png",
     "imageAlt": "Recepção da Clínica Gastro & Procto - Dr. Wladimir Burlamaqui",
@@ -82,16 +166,56 @@
     "title": "Nossa Clínica e Estrutura",
     "interval": 6,
     "photos": [
-      { "src": "assets/img/fachada-gastro-procto.jpg", "title": "Fachada Gastro & Procto", "desc": "Identificação visual da clínica na entrada, com todos os serviços oferecidos pelo Dr. Wladimir Burlamaqui." },
-      { "src": "assets/img/fachada-gastro-procto-2.jpg", "title": "Fachada Externa da Clínica", "desc": "Vista externa do prédio onde funciona a Gastro & Procto, no Centro Sul de Teresina." },
-      { "src": "assets/img/clinica-recepcao-2.jpg", "title": "Recepção Confortável", "desc": "Espaço climatizado e moderno planejado para o acolhimento dos nossos pacientes." },
-      { "src": "assets/img/clinica-recepcao-3.jpg", "title": "Sala de Espera Acolhedora", "desc": "Ambiente higienizado e confortável seguindo rigorosos padrões de saúde." },
-      { "src": "assets/img/clinica-sala-atendimento.jpg", "title": "Consultório Moderno", "desc": "Sala de atendimento para consultas detalhadas e atenciosas." },
-      { "src": "assets/img/clinica-atendimento.jpg", "title": "Atendimento Humanizado", "desc": "Dr. Wladimir Burlamaqui em orientação médica individualizada com foco no bem-estar do paciente." },
-      { "src": "assets/img/clinica-sala-equipamentos.jpg", "title": "Sala de Procedimentos", "desc": "Infraestrutura completa para a realização de exames com total segurança." },
-      { "src": "assets/img/clinica-equipamentos-1.jpg", "title": "Equipamentos de Diagnóstico", "desc": "Equipamentos modernos que oferecem altíssima precisão de imagem para exames endoscópicos." },
-      { "src": "assets/img/clinica-equipamentos-2.jpg", "title": "Tecnologia de Ponta", "desc": "Segurança absoluta e precisão técnica em procedimentos de alta complexidade." },
-      { "src": "assets/img/recepcao-gastro-procto.jpg", "title": "Fachada da Recepção", "desc": "Atendimento de excelência no Centro Sul de Teresina." }
+      {
+        "src": "assets/img/fachada-gastro-procto.jpg",
+        "title": "Fachada Gastro & Procto",
+        "desc": "Identificação visual da clínica na entrada, com todos os serviços oferecidos pelo Dr. Wladimir Burlamaqui."
+      },
+      {
+        "src": "assets/img/fachada-gastro-procto-2.jpg",
+        "title": "Fachada Externa da Clínica",
+        "desc": "Vista externa do prédio onde funciona a Gastro & Procto, no Centro Sul de Teresina."
+      },
+      {
+        "src": "assets/img/clinica-recepcao-2.jpg",
+        "title": "Recepção Confortável",
+        "desc": "Espaço climatizado e moderno planejado para o acolhimento dos nossos pacientes."
+      },
+      {
+        "src": "assets/img/clinica-recepcao-3.jpg",
+        "title": "Sala de Espera Acolhedora",
+        "desc": "Ambiente higienizado e confortável seguindo rigorosos padrões de saúde."
+      },
+      {
+        "src": "assets/img/clinica-sala-atendimento.jpg",
+        "title": "Consultório Moderno",
+        "desc": "Sala de atendimento para consultas detalhadas e atenciosas."
+      },
+      {
+        "src": "assets/img/clinica-atendimento.jpg",
+        "title": "Atendimento Humanizado",
+        "desc": "Dr. Wladimir Burlamaqui em orientação médica individualizada com foco no bem-estar do paciente."
+      },
+      {
+        "src": "assets/img/clinica-sala-equipamentos.jpg",
+        "title": "Sala de Procedimentos",
+        "desc": "Infraestrutura completa para a realização de exames com total segurança."
+      },
+      {
+        "src": "assets/img/clinica-equipamentos-1.jpg",
+        "title": "Equipamentos de Diagnóstico",
+        "desc": "Equipamentos modernos que oferecem altíssima precisão de imagem para exames endoscópicos."
+      },
+      {
+        "src": "assets/img/clinica-equipamentos-2.jpg",
+        "title": "Tecnologia de Ponta",
+        "desc": "Segurança absoluta e precisão técnica em procedimentos de alta complexidade."
+      },
+      {
+        "src": "assets/img/recepcao-gastro-procto.jpg",
+        "title": "Fachada da Recepção",
+        "desc": "Atendimento de excelência no Centro Sul de Teresina."
+      }
     ]
   },
   "services": {
@@ -99,12 +223,42 @@
     "title": "Nossos Serviços em Teresina",
     "button": "Falar no WhatsApp",
     "items": [
-      { "icon": "globe", "title": "Consulta em Gastroenterologia e Coloproctologia", "text": "Atendimento especializado para diagnóstico e tratamento de doenças do sistema digestivo, intestinos e cólon. A consulta é o primeiro passo para investigar sintomas e definir o melhor caminho de tratamento.", "schemaText": "Atendimento especializado para diagnóstico e tratamento de doenças do sistema digestivo, intestinos e cólon, promovendo bem-estar e qualidade de vida." },
-      { "icon": "document", "title": "Cirurgia Geral e do Aparelho Digestivo", "text": "Procedimentos cirúrgicos para tratar doenças que afetam órgãos do sistema digestivo, com foco em segurança e recuperação eficaz. Indicado quando o tratamento clínico não é suficiente.", "schemaText": "Procedimentos cirúrgicos seguros e precisos voltados ao tratamento de doenças que afetam órgãos do sistema digestivo, com foco em recuperação rápida e eficaz." },
-      { "icon": "video", "title": "Cirurgia Vídeo Laparoscópica", "text": "Técnica minimamente invasiva que reduz a dor no pós-operatório e acelera a recuperação em diversos procedimentos digestivos. Cortes menores e resultado estético superior à cirurgia aberta.", "schemaText": "Técnica minimamente invasiva que garante menor dor, recuperação mais rápida e resultados estéticos superiores em diversos tipos de cirurgias digestivas." },
-      { "icon": "flask", "title": "CPRE (Papilotomia Endoscópica)", "text": "Procedimento endoscópico avançado para diagnosticar e tratar obstruções nas vias biliares e pancreáticas, sem necessidade de cirurgia aberta. Um dos poucos serviços de CPRE de alta complexidade disponíveis em Teresina.", "schemaText": "Procedimento endoscópico avançado para diagnóstico e tratamento de obstruções nas vias biliares e pancreáticas, sem necessidade de cirurgia aberta." },
-      { "icon": "heart", "title": "Vias Biliares e Pâncreas", "text": "Avaliação e tratamento de doenças que afetam fígado, vesícula, vias biliares e pâncreas, unindo tecnologia e cuidado humanizado em cada etapa.", "schemaText": "Avaliação e tratamento de patologias que afetam o fígado, vesícula, vias biliares e pâncreas, com tecnologia de ponta e cuidado humanizado." },
-      { "icon": "eye", "title": "Endoscopia Digestiva e Colonoscopia", "text": "Exames para investigar e prevenir doenças do estômago, esôfago e intestinos. O diagnóstico precoce é decisivo para o sucesso do tratamento.", "schemaText": "Exames seguros e precisos para investigar e prevenir doenças do estômago, esôfago e intestinos, garantindo diagnóstico precoce e tranquilidade ao paciente." }
+      {
+        "icon": "globe",
+        "title": "Consulta em Gastroenterologia e Coloproctologia",
+        "text": "Atendimento especializado para diagnóstico e tratamento de doenças do sistema digestivo, intestinos e cólon. A consulta é o primeiro passo para investigar sintomas e definir o melhor caminho de tratamento.",
+        "schemaText": "Atendimento especializado para diagnóstico e tratamento de doenças do sistema digestivo, intestinos e cólon, promovendo bem-estar e qualidade de vida."
+      },
+      {
+        "icon": "document",
+        "title": "Cirurgia Geral e do Aparelho Digestivo",
+        "text": "Procedimentos cirúrgicos para tratar doenças que afetam órgãos do sistema digestivo, com foco em segurança e recuperação eficaz. Indicado quando o tratamento clínico não é suficiente.",
+        "schemaText": "Procedimentos cirúrgicos seguros e precisos voltados ao tratamento de doenças que afetam órgãos do sistema digestivo, com foco em recuperação rápida e eficaz."
+      },
+      {
+        "icon": "video",
+        "title": "Cirurgia Vídeo Laparoscópica",
+        "text": "Técnica minimamente invasiva que reduz a dor no pós-operatório e acelera a recuperação em diversos procedimentos digestivos. Cortes menores e resultado estético superior à cirurgia aberta.",
+        "schemaText": "Técnica minimamente invasiva que garante menor dor, recuperação mais rápida e resultados estéticos superiores em diversos tipos de cirurgias digestivas."
+      },
+      {
+        "icon": "flask",
+        "title": "CPRE (Papilotomia Endoscópica)",
+        "text": "Procedimento endoscópico avançado para diagnosticar e tratar obstruções nas vias biliares e pancreáticas, sem necessidade de cirurgia aberta. Um dos poucos serviços de CPRE de alta complexidade disponíveis em Teresina.",
+        "schemaText": "Procedimento endoscópico avançado para diagnóstico e tratamento de obstruções nas vias biliares e pancreáticas, sem necessidade de cirurgia aberta."
+      },
+      {
+        "icon": "heart",
+        "title": "Vias Biliares e Pâncreas",
+        "text": "Avaliação e tratamento de doenças que afetam fígado, vesícula, vias biliares e pâncreas, unindo tecnologia e cuidado humanizado em cada etapa.",
+        "schemaText": "Avaliação e tratamento de patologias que afetam o fígado, vesícula, vias biliares e pâncreas, com tecnologia de ponta e cuidado humanizado."
+      },
+      {
+        "icon": "eye",
+        "title": "Endoscopia Digestiva e Colonoscopia",
+        "text": "Exames para investigar e prevenir doenças do estômago, esôfago e intestinos. O diagnóstico precoce é decisivo para o sucesso do tratamento.",
+        "schemaText": "Exames seguros e precisos para investigar e prevenir doenças do estômago, esôfago e intestinos, garantindo diagnóstico precoce e tranquilidade ao paciente."
+      }
     ],
     "callout": "Precisa de orientação sobre qual exame ou consulta é indicado para o seu caso? Fale agora com a equipe.",
     "calloutCta": "Agendar pelo WhatsApp"
@@ -113,26 +267,74 @@
     "title": "Convênios Atendidos",
     "text": "Atendimento pelos convênios Unimed, IAPEP, Intermed, IAPEP Plamta e IPMT, além de consultas particulares. Não encontrou seu convênio? Fale com a equipe pelo WhatsApp e confirme sua cobertura.",
     "logos": [
-      { "src": "assets/img/logo-unimed.png", "alt": "Logo do convênio Unimed Teresina" },
-      { "src": "assets/img/logo-iapep.png", "alt": "Logo do convênio IAPEP" },
-      { "src": "assets/img/logo-intermed.png", "alt": "Logo do convênio Intermed" },
-      { "src": "assets/img/logo-plamta.png", "alt": "Logo do convênio IAPEP Plamta" },
-      { "src": "assets/img/logo-ipmt.png", "alt": "Logo do convênio IPMT" }
+      {
+        "src": "assets/img/logo-unimed.png",
+        "alt": "Logo do convênio Unimed Teresina"
+      },
+      {
+        "src": "assets/img/logo-iapep.png",
+        "alt": "Logo do convênio IAPEP"
+      },
+      {
+        "src": "assets/img/logo-intermed.png",
+        "alt": "Logo do convênio Intermed"
+      },
+      {
+        "src": "assets/img/logo-plamta.png",
+        "alt": "Logo do convênio IAPEP Plamta"
+      },
+      {
+        "src": "assets/img/logo-ipmt.png",
+        "alt": "Logo do convênio IPMT"
+      }
     ],
     "link": "Não encontrou seu convênio? Fale conosco",
     "plansIntro": "Atendemos de forma particular e pelos seguintes convênios:",
     "plans": [
-      { "name": "Unimed" }, { "name": "IAPEP" }, { "name": "Intermed" }, { "name": "IAPEP Plamta" }, { "name": "IPMT" }, { "name": "Particular" }
+      {
+        "name": "Unimed"
+      },
+      {
+        "name": "IAPEP"
+      },
+      {
+        "name": "Intermed"
+      },
+      {
+        "name": "IAPEP Plamta"
+      },
+      {
+        "name": "IPMT"
+      },
+      {
+        "name": "Particular"
+      }
     ]
   },
   "differentials": {
     "label": "Por que nos escolher",
     "title": "Por que escolher o Dr. Wladimir Burlamaqui em Teresina",
     "items": [
-      { "icon": "shield", "title": "4 títulos de especialista pela AMB", "text": "Cirurgia do Aparelho Digestivo, Endoscopia Digestiva, Gastroenterologia e capacitação em Cirurgia Oncológica reunidos em um único profissional, o que permite acompanhar o paciente em diferentes etapas do tratamento." },
-      { "icon": "book", "title": "Subespecialização em centros de referência nacional", "text": "Formação complementar no Hospital Sírio-Libanês e no HC-FMUSP, referências em gastroenterologia e cirurgia digestiva no Brasil." },
-      { "icon": "flask", "title": "CPRE avançada — procedimento de alta complexidade", "text": "Realização de CPRE de vias biliares e pâncreas, procedimento de oferta limitada em Teresina, evitando a necessidade de deslocamento a outras cidades para esse tipo de exame." },
-      { "icon": "newspaper", "title": "Atuação acadêmica e institucional", "text": "Professor na UESPI, médico concursado no HUT e no HGV, e preceptor de residência médica — uma rotina que mantém o conhecimento técnico em constante atualização." }
+      {
+        "icon": "shield",
+        "title": "4 títulos de especialista pela AMB",
+        "text": "Cirurgia do Aparelho Digestivo, Endoscopia Digestiva, Gastroenterologia e capacitação em Cirurgia Oncológica reunidos em um único profissional, o que permite acompanhar o paciente em diferentes etapas do tratamento."
+      },
+      {
+        "icon": "book",
+        "title": "Subespecialização em centros de referência nacional",
+        "text": "Formação complementar no Hospital Sírio-Libanês e no HC-FMUSP, referências em gastroenterologia e cirurgia digestiva no Brasil."
+      },
+      {
+        "icon": "flask",
+        "title": "CPRE avançada — procedimento de alta complexidade",
+        "text": "Realização de CPRE de vias biliares e pâncreas, procedimento de oferta limitada em Teresina, evitando a necessidade de deslocamento a outras cidades para esse tipo de exame."
+      },
+      {
+        "icon": "newspaper",
+        "title": "Atuação acadêmica e institucional",
+        "text": "Professor na UESPI, médico concursado no HUT e no HGV, e preceptor de residência médica — uma rotina que mantém o conhecimento técnico em constante atualização."
+      }
     ],
     "cta": "Ver Avaliações de Pacientes"
   },
@@ -140,10 +342,22 @@
     "label": "Etapa por Etapa",
     "title": "Como funciona o atendimento na Gastro & Procto",
     "items": [
-      { "title": "Contato inicial", "text": "Você entra em contato pelo WhatsApp e conta o que está sentindo ou qual exame/procedimento procura." },
-      { "title": "Agendamento", "text": "A equipe confirma disponibilidade, convênio ou valor particular, e agenda sua consulta na clínica, no Centro Sul de Teresina." },
-      { "title": "Consulta e avaliação", "text": "Na consulta, o Dr. Wladimir avalia seu histórico e sintomas e define os próximos passos: exames, tratamento clínico ou indicação cirúrgica." },
-      { "title": "Acompanhamento", "text": "Do diagnóstico ao tratamento, o mesmo médico acompanha cada etapa, incluindo eventual procedimento cirúrgico ou endoscópico." }
+      {
+        "title": "Contato inicial",
+        "text": "Você entra em contato pelo WhatsApp e conta o que está sentindo ou qual exame/procedimento procura."
+      },
+      {
+        "title": "Agendamento",
+        "text": "A equipe confirma disponibilidade, convênio ou valor particular, e agenda sua consulta na clínica, no Centro Sul de Teresina."
+      },
+      {
+        "title": "Consulta e avaliação",
+        "text": "Na consulta, o Dr. Wladimir avalia seu histórico e sintomas e define os próximos passos: exames, tratamento clínico ou indicação cirúrgica."
+      },
+      {
+        "title": "Acompanhamento",
+        "text": "Do diagnóstico ao tratamento, o mesmo médico acompanha cada etapa, incluindo eventual procedimento cirúrgico ou endoscópico."
+      }
     ]
   },
   "reviews": {
@@ -153,12 +367,42 @@
     "subtitle": "Avaliações reais de pacientes atendidos pelo Dr. Wladimir Burlamaqui.",
     "reviewLink": "Deixe sua avaliação no Google",
     "items": [
-      { "text": "Bom atendimento, muito atencioso com seus pacientes.", "name": "Francisco Neto", "initials": "FN", "date": "03/07/2025" },
-      { "text": "Gostei bastante da minha consulta, explicação ótima.", "name": "Paula Sousa", "initials": "PS", "date": "08/07/2025" },
-      { "text": "Médico simpático, atencioso e prático. Faz anotações.", "name": "Cláudio", "initials": "C", "date": "22/07/2025" },
-      { "text": "Gostei da consulta, médico educado e muito atencioso, vou divulgar seu nome onde andar.", "name": "Sebastião Batista Portela", "initials": "SB", "date": "29/07/2025" },
-      { "text": "Atendimento de excelência, desde a recepção à consulta!", "name": "Noeme Ferreira Sobrinho", "initials": "NF", "date": "07/08/2025" },
-      { "text": "Atendimento excelente e explicação detalhada para mudança dos hábitos e melhora no tratamento.", "name": "Jacquelane Maria Andrade Carvalho", "initials": "JC", "date": "22/08/2025" }
+      {
+        "text": "Bom atendimento, muito atencioso com seus pacientes.",
+        "name": "Francisco Neto",
+        "initials": "FN",
+        "date": "03/07/2025"
+      },
+      {
+        "text": "Gostei bastante da minha consulta, explicação ótima.",
+        "name": "Paula Sousa",
+        "initials": "PS",
+        "date": "08/07/2025"
+      },
+      {
+        "text": "Médico simpático, atencioso e prático. Faz anotações.",
+        "name": "Cláudio",
+        "initials": "C",
+        "date": "22/07/2025"
+      },
+      {
+        "text": "Gostei da consulta, médico educado e muito atencioso, vou divulgar seu nome onde andar.",
+        "name": "Sebastião Batista Portela",
+        "initials": "SB",
+        "date": "29/07/2025"
+      },
+      {
+        "text": "Atendimento de excelência, desde a recepção à consulta!",
+        "name": "Noeme Ferreira Sobrinho",
+        "initials": "NF",
+        "date": "07/08/2025"
+      },
+      {
+        "text": "Atendimento excelente e explicação detalhada para mudança dos hábitos e melhora no tratamento.",
+        "name": "Jacquelane Maria Andrade Carvalho",
+        "initials": "JC",
+        "date": "22/08/2025"
+      }
     ],
     "cta": "Agende sua Consulta"
   },
@@ -174,16 +418,46 @@
     "more": "Ainda com dúvidas?",
     "moreLink": "Fale com a equipe.",
     "items": [
-      { "q": "Qual a diferença entre gastroenterologista e coloproctologista?", "a": "O gastroenterologista treats doencas do estomago, esofago, figado, vias biliares e pancreas. O coloproctologista e focado no intestino grosso, reto e anus. O Dr. Wladimir atua nas duas areas, o que permite investigar o sistema digestivo como um todo." },
-      { "q": "O que faz um proctologista? É a mesma coisa que coloproctologista?", "a": "Proctologista é o termo popular usado para o médico especialista em doenças do intestino, reto e ânus — hoje formalmente chamado de coloproctologista. Ele trata condições como hemorroidas, fissuras e alterações do hábito intestinal." },
-      { "q": "Colonoscopia dói? Como é feito o exame?", "a": "A colonoscopia é realizada sob sedação, o que evita dor durante o procedimento. Um tubo flexível com câmera percorre o intestino grosso para identificar alterações na mucosa." },
-      { "q": "Preciso de pedido médico para marcar endoscopia ou colonoscopia?", "a": "Em geral, sim — o exame é solicitado após avaliação médica, que também orienta o preparo necessário. Na consulta com o Dr. Wladimir, essa indicação e o pedido podem ser feitos na mesma visita." },
-      { "q": "O que é CPRE e quando ela é indicada?", "a": "CPRE é um procedimento endoscópico usado para diagnosticar e tratar obstruções nas vias biliares e no pâncreas, como cálculos ou estreitamentos, sem necessidade de cirurgia aberta. É indicada em casos específicos, avaliados individualmente." },
-      { "q": "Quais sintomas indicam que devo procurar um gastroenterologista?", "a": "Dor abdominal persistente, azia frequente, alterações no hábito intestinal, sangramento ou perda de peso sem explicação são sinais para buscar avaliação. Quanto mais cedo o diagnóstico, mais simples costuma ser o tratamento." },
-      { "q": "Colonoscopia precisa de anestesia/sedação?", "a": "Sim, o exame é realizado com sedação para garantir conforto durante o procedimento. A equipe orienta todo o preparo e os cuidados antes e depois do exame." },
-      { "q": "Quanto tempo leva para sair o resultado da endoscopia ou colonoscopia?", "a": "O laudo do exame costuma ser entregue logo após o procedimento, com explicação do médico sobre os achados. Caso sejam coletadas biópsias, o resultado da análise laboratorial pode levar alguns dias a mais." },
-      { "q": "O Dr. Wladimir atende por convênio ou apenas particular?", "a": "O Dr. Wladimir atende pelos convênios Unimed, IAPEP, Intermed, IAPEP Plamta e IPMT, além de consultas particulares. Confirme sua cobertura diretamente com a equipe antes de agendar." },
-      { "q": "Como faço para agendar uma consulta em Teresina?", "a": "O agendamento é feito diretamente pelo WhatsApp da clínica, informando o motivo da consulta e o convênio, se houver. O atendimento presencial é no Centro Sul de Teresina, por ordem de chegada." }
+      {
+        "q": "Qual a diferença entre gastroenterologista e coloproctologista?",
+        "a": "O gastroenterologista treats doencas do estomago, esofago, figado, vias biliares e pancreas. O coloproctologista e focado no intestino grosso, reto e anus. O Dr. Wladimir atua nas duas areas, o que permite investigar o sistema digestivo como um todo."
+      },
+      {
+        "q": "O que faz um proctologista? É a mesma coisa que coloproctologista?",
+        "a": "Proctologista é o termo popular usado para o médico especialista em doenças do intestino, reto e ânus — hoje formalmente chamado de coloproctologista. Ele trata condições como hemorroidas, fissuras e alterações do hábito intestinal."
+      },
+      {
+        "q": "Colonoscopia dói? Como é feito o exame?",
+        "a": "A colonoscopia é realizada sob sedação, o que evita dor durante o procedimento. Um tubo flexível com câmera percorre o intestino grosso para identificar alterações na mucosa."
+      },
+      {
+        "q": "Preciso de pedido médico para marcar endoscopia ou colonoscopia?",
+        "a": "Em geral, sim — o exame é solicitado após avaliação médica, que também orienta o preparo necessário. Na consulta com o Dr. Wladimir, essa indicação e o pedido podem ser feitos na mesma visita."
+      },
+      {
+        "q": "O que é CPRE e quando ela é indicada?",
+        "a": "CPRE é um procedimento endoscópico usado para diagnosticar e tratar obstruções nas vias biliares e no pâncreas, como cálculos ou estreitamentos, sem necessidade de cirurgia aberta. É indicada em casos específicos, avaliados individualmente."
+      },
+      {
+        "q": "Quais sintomas indicam que devo procurar um gastroenterologista?",
+        "a": "Dor abdominal persistente, azia frequente, alterações no hábito intestinal, sangramento ou perda de peso sem explicação são sinais para buscar avaliação. Quanto mais cedo o diagnóstico, mais simples costuma ser o tratamento."
+      },
+      {
+        "q": "Colonoscopia precisa de anestesia/sedação?",
+        "a": "Sim, o exame é realizado com sedação para garantir conforto durante o procedimento. A equipe orienta todo o preparo e os cuidados antes e depois do exame."
+      },
+      {
+        "q": "Quanto tempo leva para sair o resultado da endoscopia ou colonoscopia?",
+        "a": "O laudo do exame costuma ser entregue logo após o procedimento, com explicação do médico sobre os achados. Caso sejam coletadas biópsias, o resultado da análise laboratorial pode levar alguns dias a mais."
+      },
+      {
+        "q": "O Dr. Wladimir atende por convênio ou apenas particular?",
+        "a": "O Dr. Wladimir atende pelos convênios Unimed, IAPEP, Intermed, IAPEP Plamta e IPMT, além de consultas particulares. Confirme sua cobertura diretamente com a equipe antes de agendar."
+      },
+      {
+        "q": "Como faço para agendar uma consulta em Teresina?",
+        "a": "O agendamento é feito diretamente pelo WhatsApp da clínica, informando o motivo da consulta e o convênio, se houver. O atendimento presencial é no Centro Sul de Teresina, por ordem de chegada."
+      }
     ]
   },
   "cta": {
