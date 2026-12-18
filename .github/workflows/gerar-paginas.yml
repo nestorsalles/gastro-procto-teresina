@@ -1,0 +1,42 @@
+# Central de Sites · monta index.html, robots.txt e sitemap.xml a partir do data.json
+# e salva no repositório. A Hostinger (Git com auto-deploy) publica em seguida.
+# Roda quando o conteúdo muda: pelo painel, pelo agente (API) ou direto no GitHub.
+name: Gerar páginas
+
+on:
+  push:
+    branches: [main]
+    paths: ['data.json', 'template.html', 'render.src.js', 'build.js']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gerar-paginas
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Montar as páginas
+        run: node build.js
+
+      - name: Salvar no repositório (só se mudou)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html robots.txt sitemap.xml assets/render.js
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Páginas geradas a partir do data.json"
+            git push
+          fi

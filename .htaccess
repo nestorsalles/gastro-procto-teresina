@@ -68,3 +68,11 @@ ErrorDocument 404 /index.html
     Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
   </FilesMatch>
 </IfModule>
+
+# ---------------------------------------------------------
+# 6) Arquivos internos da Central de Sites (não ficam públicos)
+# ---------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteRule ^\.github(/|$) - [F,L]
+  RewriteRule ^(build\.js|render\.src\.js|template\.html|README\.md)$ - [F,L]
+</IfModule>

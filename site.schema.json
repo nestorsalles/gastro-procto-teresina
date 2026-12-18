@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "outputs": ["index.html", "robots.txt", "sitemap.xml"],
+  "tabs": [
+    {
+      "id": "geral",
+      "label": "Geral",
+      "icon": "home",
+      "sections": [
+        {
+          "title": "Identidade",
+          "fields": [
+            { "key": "name", "type": "text", "label": "Nome completo (aparece no Google e no rodapé)", "full": true },
+            { "key": "brand.line1", "type": "text", "label": "Marca – linha 1 (topo e rodapé)" },
+            { "key": "brand.line2", "type": "text", "label": "Marca – linha 2" },
+            { "key": "logo", "type": "image", "label": "Logomarca (topo)", "maxWidth": 600, "hint": "PNG com fundo transparente, formato horizontal." },
+            { "key": "logoWhite", "type": "image", "label": "Logomarca (rodapé escuro)", "maxWidth": 600 }
+          ]
+        },
+        {
+          "title": "Médico",
+          "fields": [
+            { "key": "doctor.name", "type": "text", "label": "Nome" },
+            { "key": "doctor.registry", "type": "text", "label": "CRM e RQE" },
+            { "key": "doctor.photo", "type": "image", "label": "Foto do médico (topo do site)", "maxWidth": 900, "hint": "PNG com fundo transparente fica melhor." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contato",
+      "label": "Contato e horários",
+      "icon": "phone",
+      "sections": [
+        {
+          "title": "Contato",
+          "fields": [
+            { "key": "contact.whatsapp", "type": "text", "label": "WhatsApp (só números)", "hint": "55 + DDD + número. Ex.: 5586999514921" },
+            { "key": "contact.whatsappDisplay", "type": "text", "label": "WhatsApp (como aparece)" },
+            { "key": "contact.phone", "type": "text", "label": "Telefone para ligação", "hint": "Formato: +558632220337" },
+            { "key": "contact.phoneDisplay", "type": "text", "label": "Telefone (como aparece)" },
+            { "key": "contact.whatsappMessage", "type": "textarea", "label": "Mensagem pronta do WhatsApp (botão flutuante e serviços)" },
+            { "key": "contact.reviewUrl", "type": "url", "label": "Link para avaliar no Google", "full": true },
+            {
+              "key": "contact.instagrams", "type": "list", "label": "Instagram", "itemLabel": "handle", "addLabel": "Adicionar Instagram",
+              "template": { "handle": "@", "url": "https://instagram.com/" },
+              "fields": [
+                { "key": "handle", "type": "text", "label": "Nome (@)" },
+                { "key": "url", "type": "url", "label": "Link" }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Endereço",
+          "fields": [
+            { "key": "address.street", "type": "text", "label": "Rua e número" },
+            { "key": "address.district", "type": "text", "label": "Bairro" },
+            { "key": "address.city", "type": "text", "label": "Cidade" },
+            { "key": "address.state", "type": "text", "label": "UF" },
+            { "key": "address.zip", "type": "text", "label": "CEP" },
+            { "key": "address.areaServed", "type": "text", "label": "Região atendida (Google)" },
+            { "key": "address.mapsLink", "type": "url", "label": "Link do botão \"Como chegar\"", "full": true },
+            { "key": "address.mapsEmbed", "type": "url", "label": "Link do mapa incorporado (Google Maps → Compartilhar → Incorporar → copiar o src)", "full": true }
+          ]
+        },
+        {
+          "title": "Horário de atendimento",
+          "description": "O texto de horário do site é montado sozinho a partir daqui (ex.: \"Segunda a sexta, das 07h às 12h e das 14h às 18h\").",
+          "fields": [
+            { "key": "schedule.days", "type": "schedule", "label": "Dias e horários" },
+            { "key": "schedule.noteLong", "type": "text", "label": "Observação (seção Localização)", "hint": "Ex.: atendimento por ordem de chegada" },
+            { "key": "schedule.noteShort", "type": "text", "label": "Observação curta (contato e rodapé)", "hint": "Ex.: ordem de chegada" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topo",
+      "label": "Topo e Sobre",
+      "icon": "home",
+      "sections": [
+        {
+          "title": "Topo (primeira tela)",
+          "fields": [
+            { "key": "hero.badge", "type": "text", "label": "Selo acima do título" },
+            { "key": "hero.h1", "type": "text", "label": "Título principal (H1)", "full": true },
+            { "key": "hero.text", "type": "textarea", "label": "Texto de apresentação" },
+            { "key": "hero.ctaPrimary", "type": "text", "label": "Botão principal (WhatsApp)" },
+            { "key": "hero.ctaSecondary", "type": "text", "label": "Botão secundário (serviços)" },
+            { "key": "hero.note", "type": "text", "label": "Aviso abaixo dos botões", "full": true },
+            { "key": "hero.background", "type": "image", "label": "Imagem de fundo", "maxWidth": 1920 }
+          ]
+        },
+        {
+          "title": "Sobre o médico",
+          "fields": [
+            { "key": "about.label", "type": "text", "label": "Texto pequeno acima do título" },
+            { "key": "about.title", "type": "text", "label": "Título", "full": true },
+            {
+              "key": "about.paragraphs", "type": "list", "label": "Parágrafos", "itemLabel": "text", "addLabel": "Adicionar parágrafo",
+              "template": { "text": "" },
+              "fields": [{ "key": "text", "type": "textarea", "label": "Texto" }]
+            },
+            { "key": "about.image", "type": "image", "label": "Foto", "maxWidth": 1200 },
+            { "key": "about.imageAlt", "type": "text", "label": "Descrição da foto (Google)" },
+            { "key": "about.cta", "type": "text", "label": "Texto do botão" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "destaques",
+      "label": "Destaques",
+      "icon": "list",
+      "sections": [
+        {
+          "title": "Barra de credibilidade (abaixo do topo)",
+          "fields": [
+            {
+              "key": "stats", "type": "list", "label": "Destaques", "itemLabel": "title", "addLabel": "Adicionar destaque",
+              "template": { "icon": "shield", "title": "", "text": "" },
+              "fields": [
+                { "key": "title", "type": "text", "label": "Título" },
+                { "key": "icon", "type": "select", "label": "Ícone", "options": ["shield", "building", "book", "chart", "globe", "document", "video", "flask", "heart", "eye", "newspaper", "star", "clock"] },
+                { "key": "text", "type": "text", "label": "Texto", "full": true }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Diferenciais (\"Por que escolher\")",
+          "fields": [
+            { "key": "differentials.label", "type": "text", "label": "Texto pequeno acima do título" },
+            { "key": "differentials.title", "type": "text", "label": "Título", "full": true },
+            {
+              "key": "differentials.items", "type": "list", "label": "Diferenciais", "itemLabel": "title", "addLabel": "Adicionar diferencial",
+              "template": { "icon": "shield", "title": "", "text": "" },
+              "fields": [
+                { "key": "title", "type": "text", "label": "Título" },
+                { "key": "icon", "type": "select", "label": "Ícone", "options": ["shield", "building", "book", "chart", "globe", "document", "video", "flask", "heart", "eye", "newspaper", "star", "clock"] },
+                { "key": "text", "type": "textarea", "label": "Texto" }
+              ]
+            },
+            { "key": "differentials.cta", "type": "text", "label": "Texto do botão" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinica",
+      "label": "Clínica (fotos)",
+      "icon": "image",
+      "sections": [
+        {
+          "title": "Galeria da clínica",
+          "fields": [
+            { "key": "clinic.label", "type": "text", "label": "Texto pequeno acima do título" },
+            { "key": "clinic.title", "type": "text", "label": "Título" },
+            { "key": "clinic.interval", "type": "range", "label": "Tempo de cada foto", "min": 2, "max": 15, "step": 1, "unit": "s" },
+            {
+              "key": "clinic.photos", "type": "list", "label": "Fotos", "itemLabel": "title", "addLabel": "Adicionar foto",
+              "template": { "src": "", "title": "Nova foto", "desc": "" },
+              "fields": [
+                { "key": "src", "type": "image", "label": "Foto", "maxWidth": 1600 },
+                { "key": "title", "type": "text", "label": "Título" },
+                { "key": "desc", "type": "textarea", "label": "Descrição" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servicos",
+      "label": "Serviços e convênios",
+      "icon": "list",
+      "sections": [
+        {
+          "title": "Serviços",
+          "fields": [
+            { "key": "services.label", "type": "text", "label": "Texto pequeno acima do título" },
+            { "key": "services.title", "type": "text", "label": "Título" },
+            { "key": "services.button", "type": "text", "label": "Texto do botão de cada serviço" },
+            {
+              "key": "services.items", "type": "list", "label": "Serviços", "itemLabel": "title", "addLabel": "Adicionar serviço",
+              "template": { "icon": "globe", "title": "Novo serviço", "text": "", "schemaText": "" },
+              "fields": [
+                { "key": "title", "type": "text", "label": "Nome" },
+                { "key": "icon", "type": "select", "label": "Ícone", "options": ["globe", "document", "video", "flask", "heart", "eye", "shield", "building", "book", "chart", "newspaper", "star", "clock"] },
+                { "key": "text", "type": "textarea", "label": "Descrição no site" },
+                { "key": "schemaText", "type": "textarea", "label": "Descrição para o Google (opcional)" }
+              ]
+            },
+            { "key": "services.callout", "type": "textarea", "label": "Chamada abaixo dos serviços" },
+            { "key": "services.calloutCta", "type": "text", "label": "Botão da chamada" }
+          ]
+        },
+        {
+          "title": "Convênios",
+          "fields": [
+            { "key": "insurance.title", "type": "text", "label": "Título" },
+            { "key": "insurance.text", "type": "textarea", "label": "Texto" },
+            {
+              "key": "insurance.logos", "type": "list", "label": "Logos dos convênios", "itemLabel": "alt", "addLabel": "Adicionar logo",
+              "template": { "src": "", "alt": "Logo do convênio " },
+              "fields": [
+                { "key": "src", "type": "image", "label": "Logo", "maxWidth": 400 },
+                { "key": "alt", "type": "text", "label": "Descrição (Google)" }
+              ]
+            },
+            { "key": "insurance.link", "type": "text", "label": "Link abaixo dos logos" },
+            { "key": "insurance.plansIntro", "type": "text", "label": "Texto antes da lista (seção Contato)", "full": true },
+            {
+              "key": "insurance.plans", "type": "list", "label": "Lista de convênios (seção Contato)", "itemLabel": "name", "addLabel": "Adicionar convênio",
+              "template": { "name": "" },
+              "fields": [{ "key": "name", "type": "text", "label": "Nome" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atendimento",
+      "label": "Atendimento e avaliações",
+      "icon": "list",
+      "sections": [
+        {
+          "title": "Como funciona o atendimento",
+          "fields": [
+            { "key": "steps.label", "type": "text", "label": "Texto pequeno acima do título" },
+            { "key": "steps.title", "type": "text", "label": "Título", "full": true },
+            {
+              "key": "steps.items", "type": "list", "label": "Etapas", "itemLabel": "title", "addLabel": "Adicionar etapa",
+              "template": { "title": "", "text": "" },
+              "fields": [
+                { "key": "title", "type": "text", "label": "Título" },
+                { "key": "text", "type": "textarea", "label": "Texto" }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Avaliações de pacientes",
+          "fields": [
+            { "key": "reviews.label", "type": "text", "label": "Texto pequeno acima do título" },
+            { "key": "reviews.title", "type": "text", "label": "Título" },
+            { "key": "reviews.stars", "type": "range", "label": "Estrelas", "min": 1, "max": 5, "step": 1 },
+            { "key": "reviews.subtitle", "type": "text", "label": "Frase abaixo das estrelas", "full": true },
+            { "key": "reviews.reviewLink", "type": "text", "label": "Texto do link de avaliação" },
+            {
+              "key": "reviews.items", "type": "list", "label": "Avaliações", "itemLabel": "name", "addLabel": "Adicionar avaliação",
+              "template": { "text": "", "name": "", "initials": "", "date": "" },
+              "fields": [
+                { "key": "name", "type": "text", "label": "Nome do paciente" },
+                { "key": "date", "type": "text", "label": "Data", "hint": "Ex.: 03/07/2025" },
+                { "key": "initials", "type": "text", "label": "Iniciais (opcional)", "hint": "Se ficar vazio, usa as iniciais do nome." },
+                { "key": "text", "type": "textarea", "label": "Avaliação" }
+              ]
+            },
+            { "key": "reviews.cta", "type": "text", "label": "Texto do botão" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "localizacao",
+      "label": "Localização e contato",
+      "icon": "phone",
+      "sections": [
+        {
+          "title": "Seção Localização",
+          "fields": [
+            { "key": "location.label", "type": "text", "label": "Texto pequeno acima do título" },
+            { "key": "location.title", "type": "text", "label": "Título" },
+            { "key": "location.text", "type": "textarea", "label": "Texto" },
+            { "key": "location.mapsButton", "type": "text", "label": "Botão do mapa" }
+          ]
+        },
+        {
+          "title": "Chamada final (Agende agora)",
+          "fields": [
+            { "key": "cta.label", "type": "text", "label": "Texto pequeno acima do título" },
+            { "key": "cta.titleStart", "type": "text", "label": "Título – início" },
+            { "key": "cta.titleEnd", "type": "text", "label": "Título – fim (destaque)" },
+            { "key": "cta.text", "type": "textarea", "label": "Texto" },
+            { "key": "cta.whatsappButton", "type": "text", "label": "Botão WhatsApp" },
+            { "key": "cta.phoneButton", "type": "text", "label": "Botão ligar" },
+            { "key": "cta.note", "type": "text", "label": "Observação", "full": true }
+          ]
+        },
+        {
+          "title": "Rodapé",
+          "fields": [
+            { "key": "footer.about", "type": "textarea", "label": "Texto do rodapé" },
+            { "key": "footer.copyright", "type": "text", "label": "Direitos autorais (depois do ano)", "full": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "label": "Perguntas frequentes",
+      "icon": "list",
+      "sections": [
+        {
+          "title": "Perguntas frequentes",
+          "description": "Também viram dados estruturados para o Google (FAQ).",
+          "fields": [
+            { "key": "faq.label", "type": "text", "label": "Texto pequeno acima do título" },
+            { "key": "faq.title", "type": "text", "label": "Título", "full": true },
+            { "key": "faq.more", "type": "text", "label": "Frase no fim de cada resposta" },
+            { "key": "faq.moreLink", "type": "text", "label": "Link no fim de cada resposta" },
+            {
+              "key": "faq.items", "type": "list", "label": "Perguntas", "itemLabel": "q", "addLabel": "Adicionar pergunta",
+              "template": { "q": "", "a": "" },
+              "fields": [
+                { "key": "q", "type": "text", "label": "Pergunta", "full": true },
+                { "key": "a", "type": "textarea", "label": "Resposta" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "label": "SEO",
+      "icon": "search",
+      "sections": [
+        {
+          "title": "Busca no Google",
+          "fields": [
+            { "key": "siteUrl", "type": "url", "label": "Endereço do site" },
+            { "key": "seo.title", "type": "text", "label": "Título da página", "maxLength": 60 },
+            { "key": "seo.description", "type": "textarea", "label": "Descrição", "maxLength": 160 },
+            { "key": "seo.keywords", "type": "text", "label": "Palavras-chave", "hint": "Separadas por vírgula.", "full": true },
+            { "key": "seo.author", "type": "text", "label": "Author" },
+            { "key": "schemaImage", "type": "image", "label": "Foto da clínica para o Google", "maxWidth": 1200 }
+          ]
+        },
+        {
+          "title": "Compartilhamento (WhatsApp, Instagram, Telegram...)",
+          "description": "É o cartão que aparece quando alguém envia o link do site.",
+          "fields": [
+            { "key": "shareImage", "type": "image", "label": "Imagem do cartão (1200 × 630)", "maxWidth": 1200, "hint": "Formato horizontal. Se ficar vazio, o site usa a logo." },
+            { "key": "seo.shareTitle", "type": "text", "label": "Título no cartão", "hint": "Se ficar vazio, usa o título da página.", "maxLength": 70 },
+            { "key": "seo.shareDescription", "type": "textarea", "label": "Descrição no cartão", "hint": "Se ficar vazio, usa a descrição da página.", "maxLength": 200 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "icon": "code",
+      "sections": [
+        {
+          "title": "Tags de rastreamento",
+          "fields": [
+            { "key": "tags.head", "type": "code", "label": "Tags no cabeçalho (início do <head>)", "hint": "Hoje: Google Analytics (G-TDM7JSHZQP) e Microsoft Clarity." },
+            { "key": "tags.footer", "type": "code", "label": "Tags no rodapé (antes do </body>)" }
+          ]
+        }
+      ]
+    }
+  ]
+}

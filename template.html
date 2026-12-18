@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  {{{tags.head}}}
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{seo.description}}">
+  <meta name="keywords" content="{{seo.keywords}}">
+  <meta name="author" content="{{seo.author}}">
+  <meta name="publisher" content="Onpubli Marketing e Publicidade">
+
+  <title>{{seo.title}}</title>
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{_.url}}">
+
+  <!-- Open Graph (cartão ao compartilhar no WhatsApp, Instagram, Telegram, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{name}}">
+  <meta property="og:title" content="{{_.shareTitle}}">
+  <meta property="og:description" content="{{_.shareDesc}}">
+  <meta property="og:image" content="{{_.shareAbs}}">
+  <meta property="og:image:secure_url" content="{{_.shareAbs}}">
+  <meta property="og:image:type" content="{{_.shareType}}">
+  {{#if _.shareW}}<meta property="og:image:width" content="{{_.shareW}}">
+  <meta property="og:image:height" content="{{_.shareH}}">
+  {{/if}}<meta property="og:image:alt" content="{{name}}">
+  <meta property="og:url" content="{{_.url}}">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{_.shareTitle}}">
+  <meta name="twitter:description" content="{{_.shareDesc}}">
+  <meta name="twitter:image" content="{{_.shareAbs}}">
+
+  <!-- Google Fonts - Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AlpineJS via CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#019EE2',    // Azul Claro
+              secondary: '#143C88',  // Azul Marinho
+              accent: '#78A1D5',     // Azul Acinzentado
+              light: '#F3F8FC',      // Fundo Alternativo Suave
+              dark: '#111827',       // Texto Escuro
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth Scroll Customizations */
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+    /* Scroll padding to avoid sticky header overlay */
+    section {
+      scroll-margin-top: 5rem;
+    }
+    [x-cloak] { display: none !important; }
+  </style>
+
+{{{_.jsonld}}}
+</head>
+<body class="bg-white text-brand-dark font-sans leading-normal tracking-normal antialiased">
+
+  <!-- Floating WhatsApp Button -->
+  <div class="fixed bottom-6 right-6 z-50 flex items-center group">
+    <!-- Tooltip -->
+    <span class="mr-3 bg-brand-secondary text-white text-sm px-3 py-1.5 rounded-full shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap hidden md:inline-block">
+      Falar no WhatsApp
+    </span>
+    <a href="{{_.waMsg}}" target="_blank" rel="noopener noreferrer"
+       class="bg-[#25D366] hover:bg-[#128C7E] text-white p-4 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 flex items-center justify-center animate-bounce"
+       style="animation-duration: 2s;"
+       aria-label="Falar no WhatsApp com {{doctor.name}}" data-ev="whatsapp-flutuante">
+      <img src="assets/img/whatsapp.png" alt="WhatsApp Logo" class="w-8 h-8">
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header x-data="{ mobileMenuOpen: false }" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center space-x-3 shrink-0">
+          <img src="{{logo}}" alt="Logo Gastro & Procto Dr. Wladimir Burlamaqui" class="h-14 w-auto" width="180" height="56">
+          <div class="hidden sm:block">
+            <span class="block text-brand-secondary font-extrabold text-base leading-none tracking-tight">{{brand.line1}}</span>
+            <span class="block text-brand-primary font-bold text-xs tracking-wider">{{brand.line2}}</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-8 items-center">
+          <a href="#sobre" class="text-brand-dark hover:text-brand-primary font-medium text-sm transition-colors duration-200">Sobre</a>
+          <a href="#clinica" class="text-brand-dark hover:text-brand-primary font-medium text-sm transition-colors duration-200">Clínica</a>
+          <a href="#servicos" class="text-brand-dark hover:text-brand-primary font-medium text-sm transition-colors duration-200">Serviços</a>
+          <a href="#diferenciais" class="text-brand-dark hover:text-brand-primary font-medium text-sm transition-colors duration-200">Diferenciais</a>
+          <a href="#depoimentos" class="text-brand-dark hover:text-brand-primary font-medium text-sm transition-colors duration-200">Avaliações</a>
+          <a href="#contato" class="text-brand-dark hover:text-brand-primary font-medium text-sm transition-colors duration-200">Contato</a>
+          
+          <a href="{{_.wa}}" data-ev="whatsapp-topo" target="_blank" rel="noopener noreferrer" 
+             class="bg-brand-primary hover:bg-brand-secondary text-white font-semibold text-xs py-3 px-5 rounded-full transition-all duration-300 transform hover:-translate-y-0.5 tracking-wider uppercase">
+            Agendar Consulta
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center md:hidden">
+          <button @click="mobileMenuOpen = !mobileMenuOpen" 
+                  class="text-brand-secondary hover:text-brand-primary p-2 focus:outline-none" 
+                  aria-expanded="false" 
+                  :aria-expanded="mobileMenuOpen.toString()"
+                  aria-label="Abrir Menu">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path x-show="mobileMenuOpen" x-cloak stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div x-show="mobileMenuOpen" 
+         x-cloak
+         x-transition:enter="transition ease-out duration-200" 
+         x-transition:enter-start="opacity-0 -translate-y-4" 
+         x-transition:enter-end="opacity-100 translate-y-0" 
+         x-transition:leave="transition ease-in duration-150" 
+         x-transition:leave-start="opacity-100 translate-y-0" 
+         x-transition:leave-end="opacity-0 -translate-y-4" 
+         class="md:hidden bg-white border-b border-gray-100">
+      <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+        <a href="#sobre" @click="mobileMenuOpen = false" class="block text-brand-dark hover:text-brand-primary hover:bg-brand-light px-3 py-3 rounded-md font-medium text-base">Sobre</a>
+        <a href="#clinica" @click="mobileMenuOpen = false" class="block text-brand-dark hover:text-brand-primary hover:bg-brand-light px-3 py-3 rounded-md font-medium text-base">Clínica</a>
+        <a href="#servicos" @click="mobileMenuOpen = false" class="block text-brand-dark hover:text-brand-primary hover:bg-brand-light px-3 py-3 rounded-md font-medium text-base">Serviços</a>
+        <a href="#diferenciais" @click="mobileMenuOpen = false" class="block text-brand-dark hover:text-brand-primary hover:bg-brand-light px-3 py-3 rounded-md font-medium text-base">Diferenciais</a>
+        <a href="#depoimentos" @click="mobileMenuOpen = false" class="block text-brand-dark hover:text-brand-primary hover:bg-brand-light px-3 py-3 rounded-md font-medium text-base">Avaliações</a>
+        <a href="#contato" @click="mobileMenuOpen = false" class="block text-brand-dark hover:text-brand-primary hover:bg-brand-light px-3 py-3 rounded-md font-medium text-base">Contato</a>
+        <div class="pt-4 pb-2 px-3">
+          <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" 
+             class="w-full block text-center bg-brand-primary hover:bg-brand-secondary text-white font-semibold py-3 px-4 rounded-full transition-all duration-300">
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative overflow-hidden bg-brand-secondary pt-12 pb-20 md:py-32 flex items-center min-h-[85vh]">
+      <!-- Background Image with Overlay -->
+      <div class="absolute inset-0 z-0">
+        <img src="{{hero.background}}" alt="Fundo Clínico Moderno" class="w-full h-full object-cover object-center opacity-10" loading="eager" width="1920" height="800">
+        <div class="absolute inset-0 bg-gradient-to-tr from-brand-secondary via-brand-secondary/95 to-brand-secondary/80"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Column Text -->
+          <div class="lg:col-span-7 text-white space-y-6">
+            <span class="inline-block bg-brand-primary/25 text-white border border-brand-primary/40 font-semibold text-xs uppercase px-4 py-1.5 rounded-full tracking-wider shadow-sm">
+              {{hero.badge}}
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+              {{hero.h1}}
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 font-light leading-relaxed max-w-2xl">
+              {{hero.text}}
+            </p>
+            
+            <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
+              <a href="{{_.wa}}" data-ev="whatsapp" target="_blank" rel="noopener noreferrer" 
+                 class="bg-brand-primary hover:bg-white hover:text-brand-secondary text-white font-bold text-center py-4 px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+                {{hero.ctaPrimary}}
+              </a>
+              <a href="#servicos" 
+                 class="bg-transparent hover:bg-white/10 text-white border border-white/30 font-semibold text-center py-4 px-8 rounded-full transition-all duration-300">
+                {{hero.ctaSecondary}}
+              </a>
+            </div>
+            
+            <p class="text-xs text-brand-accent/80 font-medium italic pt-2 flex items-center">
+              <svg class="w-4 h-4 mr-2 text-brand-primary" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+              </svg>
+              {{hero.note}}
+            </p>
+          </div>
+
+          <!-- Column Image (Doctor) -->
+          <div class="lg:col-span-5 relative flex justify-center self-end -mb-20 md:-mb-32">
+            <!-- Decorative circle behind -->
+            <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-brand-primary/20 to-brand-accent/20 blur-3xl -top-10 -left-10 z-0"></div>
+            <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-brand-primary/10 -bottom-10 -right-10 z-0"></div>
+            
+            <div class="relative z-10 max-w-sm sm:max-w-md">
+              <img src="{{doctor.photo}}" alt="{{doctor.name}}" class="w-full h-auto drop-shadow-2xl" width="450" height="540">
+              
+              <!-- Floating Card -->
+              <div class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/20 text-brand-dark">
+                <span class="block text-brand-secondary font-bold text-base leading-tight">{{doctor.name}}</span>
+                <span class="block text-gray-600 text-xs mt-0.5">{{doctor.registry}}</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BARRA DE CREDIBILIDADE -->
+    <section id="credibilidade" class="bg-brand-light py-8 border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          {{#each stats}}
+          <!-- Stat {{@n}} -->
+          <div class="flex items-center space-x-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+            <div class="p-3 rounded-lg bg-brand-primary/10 text-brand-primary shrink-0">
+              {{{_svg}}}
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-brand-secondary leading-snug">{{title}}</p>
+              <p class="text-xs text-gray-500">{{text}}</p>
+            </div>
+          </div>
+
+          {{/each}}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. QUEM SOMOS -->
+    <section id="sobre" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Column Office Photo -->
+          <div class="lg:col-span-5 relative">
+            <div class="absolute -inset-2 bg-brand-primary/10 rounded-2xl -rotate-2 z-0"></div>
+            <img src="{{about.image}}" alt="{{about.imageAlt}}" class="relative z-10 w-full h-auto rounded-2xl shadow-xl object-cover" width="800" height="600" loading="lazy">
+          </div>
+
+          <!-- Column Biography Text -->
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">{{about.label}}</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-secondary leading-tight">
+              {{about.title}}
+            </h2>
+            <div class="space-y-4 text-brand-dark/80 text-base md:text-lg leading-relaxed font-light font-sans">
+              {{#each about.paragraphs}}
+              <p>
+                {{text}}
+              </p>
+              {{/each}}
+            </div>
+            <div class="pt-4">
+              <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" 
+                 class="inline-block bg-brand-secondary hover:bg-brand-primary text-white font-bold py-4 px-8 rounded-full shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                {{about.cta}}
+              </a>
+            </div>
+          </div>
+
+        </div>
+    </section>
+
+    <!-- 3.5. GALERIA DA CLÍNICA -->
+    <section id="clinica" class="py-16 md:py-24 bg-brand-light" x-data="{
+        activeSlide: 0,
+        slides: {{{_.slidesJs}}},
+        autoplayInterval: null,
+        lightboxOpen: false,
+        lightboxImg: '',
+        lightboxTitle: '',
+        lightboxDesc: '',
+        startAutoplay() {
+          this.stopAutoplay();
+          this.autoplayInterval = setInterval(() => {
+            this.next();
+          }, {{_.clinicMs}});
+        },
+        stopAutoplay() {
+          if (this.autoplayInterval) {
+            clearInterval(this.autoplayInterval);
+            this.autoplayInterval = null;
+          }
+        },
+        next() {
+          this.activeSlide = (this.activeSlide + 1) % this.slides.length;
+        },
+        prev() {
+          this.activeSlide = (this.activeSlide - 1 + this.slides.length) % this.slides.length;
+        },
+        openLightbox(slide) {
+          this.lightboxImg = slide.src;
+          this.lightboxTitle = slide.title;
+          this.lightboxDesc = slide.desc;
+          this.lightboxOpen = true;
+          this.stopAutoplay();
+        },
+        closeLightbox() {
+          this.lightboxOpen = false;
+          this.startAutoplay();
+        }
+      }"
+      x-init="startAutoplay()"
+      class="relative overflow-hidden"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Título da Seção -->
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+          <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">{{clinic.label}}</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-secondary leading-tight">
+            {{clinic.title}}
+          </h2>
+          <div class="h-1 w-20 bg-brand-primary mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Slider Wrapper -->
+        <div class="relative max-w-5xl mx-auto">
+          <!-- Main Slide Viewer -->
+          <div class="relative h-[300px] sm:h-[450px] md:h-[550px] w-full overflow-hidden rounded-2xl shadow-2xl bg-black group/carousel">
+            <template x-for="(slide, index) in slides" :key="index">
+              <div x-show="activeSlide === index"
+                   x-transition:enter="transition ease-out duration-700"
+                   x-transition:enter-start="opacity-0 scale-95"
+                   x-transition:enter-end="opacity-100 scale-100"
+                   x-transition:leave="transition ease-in duration-500"
+                   x-transition:leave-start="opacity-100 scale-100"
+                   x-transition:leave-end="opacity-0 scale-95"
+                   class="absolute inset-0 w-full h-full cursor-zoom-in"
+                   @click="openLightbox(slide)"
+              >
+                <img :src="slide.src" :alt="slide.title" class="w-full h-full object-cover object-center" loading="lazy">
+                
+                <!-- Dark Overlay Gradient and Info -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 sm:p-10 flex flex-col justify-end text-white">
+                  <h3 class="text-xl sm:text-2xl font-bold tracking-tight" x-text="slide.title"></h3>
+                  <p class="text-sm sm:text-base text-gray-200 mt-2 max-w-3xl font-light leading-relaxed" x-text="slide.desc"></p>
+                  <span class="text-xs text-brand-primary mt-2.5 flex items-center gap-1 font-semibold uppercase tracking-wider">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
+                    </svg>
+                    Clique para ampliar imagem
+                  </span>
+                </div>
+              </div>
+            </template>
+
+            <!-- Navigation Buttons -->
+            <!-- Botão Anterior (Prev) -->
+            <button @click.stop="prev()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/80 text-white hover:text-brand-secondary p-3 rounded-full backdrop-blur-sm transition-all duration-300 transform hover:scale-110 z-20" aria-label="Slide anterior">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+              </svg>
+            </button>
+
+            <!-- Botão Próximo (Next) -->
+            <button @click.stop="next()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/80 text-white hover:text-brand-secondary p-3 rounded-full backdrop-blur-sm transition-all duration-300 transform hover:scale-110 z-20" aria-label="Próximo slide">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Bottom Indicators (Dots) -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+            <template x-for="(slide, index) in slides" :key="index">
+              <button @click="activeSlide = index"
+                      class="h-3 rounded-full transition-all duration-300"
+                      :class="activeSlide === index ? 'w-8 bg-brand-primary' : 'w-3 bg-gray-300 hover:bg-gray-400'"
+                      :aria-label="'Ir para o slide ' + (index + 1)">
+              </button>
+            </template>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- LIGHTBOX MODAL -->
+      <div x-show="lightboxOpen"
+           x-transition:enter="transition ease-out duration-300"
+           x-transition:enter-start="opacity-0"
+           x-transition:enter-end="opacity-100"
+           x-transition:leave="transition ease-in duration-200"
+           x-transition:leave-start="opacity-100"
+           x-transition:leave-end="opacity-0"
+           class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-md"
+           @click="closeLightbox()"
+           @keydown.escape.window="closeLightbox()"
+           style="display: none;"
+      >
+        <!-- Close Button -->
+        <button @click="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-brand-primary p-2 focus:outline-none transition-colors duration-200" aria-label="Fechar galeria">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <!-- Lightbox Content Container -->
+        <div class="relative max-w-4xl w-full flex flex-col items-center justify-center" @click.stop>
+          <img :src="lightboxImg" :alt="lightboxTitle" class="max-h-[75vh] w-auto rounded-lg shadow-2xl object-contain border border-white/10">
+          
+          <div class="text-center text-white mt-5 max-w-2xl px-4">
+            <h3 class="text-xl font-bold text-brand-primary" x-text="lightboxTitle"></h3>
+            <p class="text-sm text-gray-300 mt-1.5 font-light" x-text="lightboxDesc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVIÇOS -->
+    <section id="servicos" class="py-16 md:py-24 bg-brand-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Heading -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">{{services.label}}</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-secondary leading-tight">
+            {{services.title}}
+          </h2>
+          <div class="h-1 w-20 bg-brand-primary mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          {{#each services.items}}
+          <!-- Card {{@n}} -->
+          <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full justify-between">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0">
+                {{{_svg}}}
+              </div>
+              <h3 class="text-xl font-bold text-brand-secondary leading-snug">{{title}}</h3>
+              <p class="text-brand-dark/70 text-sm leading-relaxed font-light">
+                {{text}}
+              </p>
+            </div>
+            <div class="pt-6">
+              <a href="{{_wa}}" data-ev="servico:{{title}}" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center bg-brand-light hover:bg-brand-primary hover:text-white text-brand-secondary font-bold text-sm py-3 px-4 rounded-xl transition-all duration-200 group">
+                {{services.button}}
+                <svg class="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          {{/each}}
+        </div>
+
+        <!-- Convênios Atendidos -->
+        <div class="mt-16 bg-white rounded-2xl p-8 md:p-12 border border-gray-100 shadow-sm max-w-5xl mx-auto space-y-8">
+          <div class="text-center space-y-2">
+            <h3 class="text-2xl font-bold text-brand-secondary">{{insurance.title}}</h3>
+            <p class="text-brand-dark/70 text-base font-light max-w-3xl mx-auto">
+              {{insurance.text}}
+            </p>
+          </div>
+
+          <!-- Insurance Logos Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 items-center justify-items-center">
+            {{#each insurance.logos}}
+            <img src="{{src}}" alt="{{alt}}" class="h-14 md:h-20 w-auto object-contain transition duration-300 transform hover:scale-105" loading="lazy" width="160" height="64">
+            {{/each}}
+          </div>
+
+          <div class="text-center pt-2">
+            <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" 
+               class="inline-flex items-center text-brand-primary hover:text-brand-secondary font-bold text-sm transition-colors duration-200">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/>
+              </svg>
+              {{insurance.link}}
+            </a>
+          </div>
+        </div>
+
+        <!-- Section Footer Callout -->
+        <div class="mt-16 text-center space-y-6 max-w-xl mx-auto">
+          <p class="text-brand-secondary font-medium text-lg leading-relaxed">
+            {{services.callout}}
+          </p>
+          <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" 
+             class="inline-block bg-brand-primary hover:bg-brand-secondary text-white font-extrabold py-4 px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 tracking-wide">
+            {{services.calloutCta}}
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. DIFERENCIAIS -->
+    <section id="diferenciais" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Heading -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">{{differentials.label}}</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-secondary leading-tight">
+            {{differentials.title}}
+          </h2>
+          <div class="h-1 w-20 bg-brand-primary mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Differentials Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          
+          {{#each differentials.items}}
+          <!-- Item {{@n}} -->
+          <div class="bg-brand-light rounded-2xl p-8 border border-gray-100 flex items-start space-x-6 hover:shadow-md transition-all duration-300">
+            <div class="bg-brand-primary text-white p-3 rounded-xl shrink-0">
+              {{{_svg}}}
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-brand-secondary">{{title}}</h3>
+              <p class="text-brand-dark/75 text-sm leading-relaxed font-light font-sans">
+                {{text}}
+              </p>
+            </div>
+          </div>
+
+          {{/each}}
+        </div>
+
+        <div class="mt-16 text-center">
+          <a href="#depoimentos" 
+             class="inline-block bg-brand-secondary hover:bg-brand-primary text-white font-bold py-4 px-8 rounded-full shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+            {{differentials.cta}}
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. COMO FUNCIONA O ATENDIMENTO -->
+    <section id="como-funciona" class="py-16 md:py-24 bg-brand-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Heading -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">{{steps.label}}</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-secondary leading-tight sm:whitespace-nowrap">
+            {{steps.title}}
+          </h2>
+          <div class="h-1 w-20 bg-brand-primary mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Workflow Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+          <!-- Connector Line (Desktop) -->
+          <div class="hidden lg:block absolute top-1/3 left-12 right-12 h-0.5 bg-brand-accent/20 z-0"></div>
+          
+          {{#each steps.items}}
+          <!-- Step {{@n}} -->
+          <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm relative z-10 space-y-4 hover:shadow-md transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-brand-primary text-white flex items-center justify-center font-extrabold text-lg shadow-md">
+              {{@n}}
+            </div>
+            <h3 class="text-lg font-bold text-brand-secondary">{{title}}</h3>
+            <p class="text-brand-dark/70 text-sm leading-relaxed font-light">
+              {{text}}
+            </p>
+          </div>
+
+          {{/each}}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. AVALIAÇÕES DE PACIENTES -->
+    <section id="depoimentos" class="py-16 md:py-24 bg-white border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Heading -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">{{reviews.label}}</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-secondary leading-tight">
+            {{reviews.title}}
+          </h2>
+          <div class="flex items-center justify-center space-x-1 mt-2">
+            <div class="flex text-yellow-500">
+              <!-- Star rating -->
+{{{_.stars}}}            </div>
+          </div>
+          <p class="text-sm text-gray-500 mt-2">{{reviews.subtitle}} <a href="{{contact.reviewUrl}}" target="_blank" rel="noopener noreferrer" class="text-brand-primary font-semibold hover:underline">{{reviews.reviewLink}}</a>.</p>
+        </div>
+
+        <!-- Reviews Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          {{#each reviews.items}}
+          <!-- Review {{@n}} -->
+          <div class="bg-brand-light p-6 rounded-2xl border border-gray-100 flex flex-col justify-between space-y-4">
+            <p class="text-brand-dark/80 italic font-light text-base leading-relaxed font-sans">
+              "{{text}}"
+            </p>
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-full bg-brand-secondary text-white flex items-center justify-center font-bold text-xs uppercase shrink-0">
+                {{_initials}}
+              </div>
+              <div>
+                <span class="block font-semibold text-brand-secondary text-sm">{{name}}</span>
+                <span class="block text-gray-400 text-xs">{{date}}</span>
+              </div>
+            </div>
+          </div>
+
+          {{/each}}
+        </div>
+
+        <div class="mt-16 text-center">
+          <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" 
+             class="inline-block bg-brand-primary hover:bg-brand-secondary text-white font-extrabold py-4 px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+            {{reviews.cta}}
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. ATENDIMENTO EM TERESINA -->
+    <section id="localizacao" class="py-16 md:py-24 bg-brand-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+          
+          <!-- Column Contact Info -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+            <div class="space-y-6">
+              <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">{{location.label}}</span>
+              <h2 class="text-3xl md:text-4xl font-extrabold text-brand-secondary leading-tight">
+                {{location.title}}
+              </h2>
+              <p class="text-brand-dark/80 text-base md:text-lg leading-relaxed font-light">
+                {{location.text}}
+              </p>
+              
+              <!-- Details List -->
+              <div class="space-y-4">
+                
+                <!-- Address -->
+                <div class="flex items-start space-x-3">
+                  <div class="text-brand-primary mt-1 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                  </div>
+                  <span class="text-sm font-medium text-brand-secondary leading-snug">
+                    Endereço: <span class="text-brand-dark/80 font-normal">{{_.addressFull}}</span>
+                  </span>
+                </div>
+
+                <!-- Telefone -->
+                <div class="flex items-start space-x-3">
+                  <div class="text-brand-primary mt-1 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                  </div>
+                  <span class="text-sm font-medium text-brand-secondary leading-snug">
+                    Telefone: <a href="tel:{{contact.phone}}" class="text-brand-primary hover:text-brand-secondary font-bold">{{contact.phoneDisplay}}</a>
+                  </span>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="flex items-start space-x-3">
+                  <div class="mt-1 shrink-0">
+                    <img src="assets/img/icons8-whatsapp-100.png" alt="WhatsApp Logo" class="w-5 h-5 shrink-0" width="20" height="20" style="filter: brightness(0) saturate(100%) invert(53%) sepia(87%) saturate(1478%) hue-rotate(173deg) brightness(94%) contrast(101%);">
+                  </div>
+                  <span class="text-sm font-medium text-brand-secondary leading-snug">
+                    WhatsApp: <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" class="text-brand-primary hover:text-brand-secondary font-bold">{{contact.whatsappDisplay}}</a>
+                  </span>
+                </div>
+
+                <!-- Horário -->
+                <div class="flex items-start space-x-3">
+                  <div class="text-brand-primary mt-1 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  </div>
+                  <span class="text-sm font-medium text-brand-secondary leading-snug">
+                    Horário: <span class="text-brand-dark/80 font-normal">{{_.hoursText}} — {{schedule.noteLong}}</span>
+                  </span>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+              <a href="{{address.mapsLink}}" data-ev="como-chegar" target="_blank" rel="noopener noreferrer" 
+                 class="bg-brand-secondary hover:bg-brand-primary text-white text-center py-3.5 px-6 rounded-full font-bold text-sm shadow-sm transition duration-300">
+                {{location.mapsButton}}
+              </a>
+              <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" 
+                 class="bg-brand-primary hover:bg-brand-secondary text-white text-center py-3.5 px-6 rounded-full font-bold text-sm shadow-sm transition duration-300">
+                Falar no WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Column Interactive Map -->
+          <div class="lg:col-span-7 bg-white p-2 rounded-2xl border border-gray-150 shadow-md h-[350px] lg:h-auto min-h-[350px] overflow-hidden">
+            <iframe title="Mapa: {{name}}" src="{{address.mapsEmbed}}" class="w-full h-full rounded-xl" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PERGUNTAS FREQUENTES -->
+    <section id="faq" class="py-16 md:py-24 bg-white" x-data="{ activeAccordion: null }">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Heading -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">{{faq.label}}</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-secondary leading-tight">
+            {{faq.title}}
+          </h2>
+          <div class="h-1 w-20 bg-brand-primary mx-auto rounded-full"></div>
+        </div>
+
+        <!-- FAQ Accordion List -->
+        <div class="space-y-4">
+          
+          {{#each faq.items}}
+          <!-- FAQ {{@n}} -->
+          <div class="border border-gray-150 rounded-2xl overflow-hidden bg-brand-light">
+            <button @click="activeAccordion = (activeAccordion === {{@n}} ? null : {{@n}})"
+                    class="w-full text-left px-6 py-5 flex items-center justify-between text-brand-secondary hover:text-brand-primary transition font-bold text-base md:text-lg">
+              <span>{{q}}</span>
+              <svg class="w-5 h-5 transform transition-transform duration-300 shrink-0 ml-4" :class="activeAccordion === {{@n}} ? 'rotate-180 text-brand-primary' : 'text-brand-secondary'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div x-show="activeAccordion === {{@n}}" x-collapse x-cloak class="px-6 pb-6 text-brand-dark/80 text-sm md:text-base leading-relaxed font-light font-sans border-t border-gray-200/50 pt-4">
+              {{a}} <span class="block mt-2 font-semibold">{{faq.more}} <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" class="text-brand-primary hover:underline">{{faq.moreLink}}</a></span>
+            </div>
+          </div>
+
+          {{/each}}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 10. CTA FINAL / CONTATO -->
+    <section id="contato" class="py-16 md:py-24 bg-brand-secondary text-white relative overflow-hidden">
+      <!-- Background Shapes -->
+      <div class="absolute top-0 right-0 w-80 h-80 rounded-full bg-brand-primary/10 blur-3xl z-0"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-brand-accent/10 blur-3xl z-0"></div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
+        
+        <div class="space-y-4 max-w-3xl mx-auto">
+          <span class="text-xs font-bold text-brand-primary uppercase tracking-wider block">{{cta.label}}</span>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight">
+            {{cta.titleStart}}<br class="hidden md:block"> <span class="md:whitespace-nowrap">{{cta.titleEnd}}</span>
+          </h2>
+          <p class="text-gray-300 font-light text-lg md:text-xl leading-relaxed">
+            {{cta.text}}
+          </p>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row justify-center items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 max-w-md mx-auto sm:max-w-none">
+          <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" 
+             class="bg-brand-primary hover:bg-white hover:text-brand-secondary text-white font-extrabold text-center py-4 px-8 rounded-full shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-0.5">
+            {{cta.whatsappButton}}
+          </a>
+          <a href="tel:{{contact.phone}}" 
+             class="bg-transparent hover:bg-white/10 text-white border border-white/30 font-bold text-center py-4 px-8 rounded-full transition duration-300">
+            {{cta.phoneButton}}
+          </a>
+        </div>
+        <p class="text-xs text-brand-accent italic">{{cta.note}}</p>
+
+        <!-- Detailed Contact Info Card -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 text-left text-gray-200">
+          
+          <div class="space-y-4">
+            <span class="block text-brand-primary font-bold text-sm uppercase tracking-wider">Informações de Contato</span>
+            <ul class="space-y-3 text-sm font-sans font-light">
+              <li class="flex items-start">
+                <svg class="w-5 h-5 text-brand-primary mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>{{_.addressFull}}</span>
+              </li>
+              <li class="flex items-center">
+                <svg class="w-5 h-5 text-brand-primary mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <span>Telefone: {{contact.phoneDisplay}}</span>
+              </li>
+              <li class="flex items-center">
+                <img src="assets/img/icons8-whatsapp-100.png" alt="WhatsApp Logo" class="w-5 h-5 mr-3 shrink-0" width="20" height="20" style="filter: brightness(0) saturate(100%) invert(53%) sepia(87%) saturate(1478%) hue-rotate(173deg) brightness(94%) contrast(101%);">
+                <span>WhatsApp: {{contact.whatsappDisplay}}</span>
+              </li>
+              <li class="flex items-start">
+                <svg class="w-5 h-5 text-brand-primary mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Atendimento: {{_.hoursText}} ({{schedule.noteShort}})</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-4">
+            <span class="block text-brand-primary font-bold text-sm uppercase tracking-wider">Convênios e Planos</span>
+            <p class="text-sm leading-relaxed">
+              {{insurance.plansIntro}}
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              {{#each insurance.plans}}
+              <span class="bg-white/10 px-3 py-1.5 rounded-md border border-white/5 font-medium">{{name}}</span>
+              {{/each}}
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 11. FOOTER -->
+  <footer class="bg-brand-dark text-gray-400 pt-16 pb-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-white/5">
+        
+        <!-- Column Logo -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#hero" class="flex items-center space-x-3">
+            <img src="{{logoWhite}}" alt="Logo Gastro & Procto Dr. Wladimir Burlamaqui" class="h-10 w-auto shrink-0" width="130" height="40" loading="lazy">
+            <div>
+              <span class="block text-white font-extrabold text-sm leading-none tracking-wider">{{brand.line1}}</span>
+              <span class="block text-brand-primary font-bold text-[10px] tracking-wider">{{brand.line2}}</span>
+            </div>
+          </a>
+          <p class="text-xs text-gray-500 font-light leading-relaxed">
+            {{footer.about}}
+          </p>
+          <p class="text-xs text-gray-500 font-light leading-relaxed">
+            {{doctor.registry}}
+          </p>
+        </div>
+
+        <!-- Column Nav Links -->
+        <div class="lg:col-span-2 space-y-4">
+          <span class="block text-white font-semibold text-xs tracking-wider uppercase">Navegação</span>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#sobre" class="hover:text-brand-primary transition">Sobre</a></li>
+            <li><a href="#clinica" class="hover:text-brand-primary transition">Clínica</a></li>
+            <li><a href="#servicos" class="hover:text-brand-primary transition">Serviços</a></li>
+            <li><a href="#diferenciais" class="hover:text-brand-primary transition">Diferenciais</a></li>
+            <li><a href="#depoimentos" class="hover:text-brand-primary transition">Avaliações</a></li>
+            <li><a href="#contato" class="hover:text-brand-primary transition">Contato</a></li>
+          </ul>
+        </div>
+
+        <!-- Column Contact Resumido -->
+        <div class="lg:col-span-3 space-y-4">
+          <span class="block text-white font-semibold text-xs tracking-wider uppercase">Contato</span>
+          <ul class="space-y-2 text-xs font-light">
+            <li>Telefone: <a href="tel:{{contact.phone}}" class="hover:text-white transition">{{contact.phoneDisplay}}</a></li>
+            <li>WhatsApp: <a href="{{_.wa}}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">{{contact.whatsappDisplay}}</a></li>
+            <li class="leading-relaxed">{{_.addressShort}}</li>
+          </ul>
+        </div>
+
+        <!-- Column Redes Sociais & Horario -->
+        <div class="lg:col-span-3 space-y-4">
+          <span class="block text-white font-semibold text-xs tracking-wider uppercase">Funcionamento</span>
+          <p class="text-xs font-light leading-relaxed">
+            {{_.hoursText}} ({{schedule.noteShort}}).
+          </p>
+          <div class="pt-2">
+            <span class="block text-white font-semibold text-xs tracking-wider uppercase mb-2">Redes Sociais</span>
+            <div class="space-y-2">
+              {{#each contact.instagrams}}
+              <a href="{{url}}" data-ev="instagram" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2.5 text-sm text-gray-300 hover:text-[#E1306C] transition-colors duration-300 group">
+                <!-- Instagram SVG -->
+                <svg class="w-6 h-6 text-gray-400 group-hover:text-[#E1306C] transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+                <span class="font-medium group-hover:text-white transition-colors duration-300">{{handle}}</span>
+              </a>
+              {{/each}}
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Legal & Credit Bottom -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-600 space-y-4 sm:space-y-0">
+        <p>
+          &copy; <span id="year">{{_.year}}</span> {{footer.copyright}}
+        </p>
+        <p>
+          Desenvolvido por <a href="https://onpublimarketing.com.br" target="_blank" rel="noopener noreferrer" class="hover:text-brand-primary text-gray-500 font-medium">Onpubli Marketing e Publicidade</a>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Dinamically set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+{{{_.analytics}}}{{{tags.footer}}}
+</body>
+</html>
